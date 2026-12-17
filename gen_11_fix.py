@@ -1,7 +1,9 @@
 import os
 
 BASE_JAVA = "src/main/java/com/withercraft"
-SQ = chr(91) + chr(93)
+OB = chr(91)
+CB = chr(93)
+SQ = OB + CB
 
 def patch(path, old, new):
     if os.path.exists(path):
@@ -13,7 +15,12 @@ def patch(path, old, new):
 
 def run():
     p_eq = f"{BASE_JAVA}/init/ModEquipment.java"
-    patch(p_eq, "new int{", f"new int{SQ}{{")
+    for arr in ("3, 6, 7, 3", "4, 7, 9, 4", "6, 9, 11, 6"):
+        patch(p_eq, f"new int{OB}{arr}{CB}", f"new int{SQ}{{{arr}}}")
+
+    p_ench = f"{BASE_JAVA}/enchantments/ModEnchantments.java"
+    patch(p_ench, f"new EntityEquipmentSlot{OB} EntityEquipmentSlot.MAINHAND {CB}", f"new EntityEquipmentSlot{SQ}{{ EntityEquipmentSlot.MAINHAND }}")
+    patch(p_ench, f"new EntityEquipmentSlot{OB} EntityEquipmentSlot.CHEST {CB}", f"new EntityEquipmentSlot{SQ}{{ EntityEquipmentSlot.CHEST }}")
 
     p_alt = f"{BASE_JAVA}/blocks/BlockTransmutationAltar.java"
     patch(p_alt, "import net.minecraft.util.*;", "import net.minecraft.util.*;\nimport net.minecraft.util.ResourceLocation;")
