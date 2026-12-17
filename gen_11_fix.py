@@ -24,6 +24,12 @@ def run():
 
     p_alt = f"{BASE_JAVA}/blocks/BlockTransmutationAltar.java"
     patch(p_alt, "import net.minecraft.util.*;", "import net.minecraft.util.*;\nimport net.minecraft.util.ResourceLocation;")
+
+    p_tr = f"{BASE_JAVA}/entity/WitherExileTrader.java"
+    patch(p_tr, "ModItems.WITHER_BLOCK", "ModBlocks.WITHER_BLOCK")
+
+    p_rng = f"{BASE_JAVA}/items/ItemWitherRanged.java"
+    patch(p_rng, "private ItemStack findAmmo", "protected ItemStack findAmmo")
     print("gen_11_fix.py OK")
 
 run()
