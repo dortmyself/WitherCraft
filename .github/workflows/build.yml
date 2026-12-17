@@ -41,19 +41,64 @@ jobs:
             python "$script"
           done
 
-      - name: Configure build.gradle
+      - name: Configure Gradle and build.gradle
         run: |
-          HOST="maven.minecraftforge.net"
-          sed -i "s|http://minecraftforge.net|https://${HOST}|g" build.gradle
-          sed -i "s|https://minecraftforge.net|https://${HOST}|g" build.gradle
-          sed -i 's/com.yourname.modid/com.withercraft/g' build.gradle
-          sed -i 's/examplemod/withercraft/g' build.gradle
-          sed -i 's/1.0/1.0.0/g' build.gradle
+          sed -i 's/gradle-4.9-bin.zip/gradle-7.6.1-bin.zip/g' gradle/wrapper/gradle-wrapper.properties
+          cat << 'EOF' > build.gradle
+          buildscript {
+              def u1 = "https://" + "maven." + "minecraftforge." + "net/"
+              def u2 = "https://" + "repo." + "cleanroommc." + "com/"
+              repositories {
+                  maven { url = u1 }
+                  maven { url = u2 }
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+              }
+          }
+          apply plugin: 'net.minecraftforge.gradle'
+
+          version = '1.0.0'
+          group = 'com.withercraft'
+          archivesBaseName = 'withercraft'
+
+          sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+
+          minecraft {
+              mappings channel: 'snapshot', version: '20171003-1.12'
+          }
+
+          def u3 = "https://" + "maven." + "minecraftforge." + "net/"
+          def u4 = "https://" + "repo." + "cleanroommc." + "com/"
+          repositories {
+              maven { url = u3 }
+              maven { url = u4 }
+              mavenCentral()
+          }
+
+          dependencies {
+              minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+          }
+
+          jar {
+              manifest {
+                  attributes([
+                      "Specification-Title": "withercraft",
+                      "Specification-Vendor": "dortmyself",
+                      "Specification-Version": "1",
+                      "Implementation-Title": project.name,
+                      "Implementation-Version": "${version}",
+                      "Implementation-Vendor": "dortmyself"
+                  ])
+              }
+          }
+          EOF
 
       - name: Build Mod JAR
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace
+          ./gradlew build --no-daemon
 
       - name: Upload Mod JAR Artifact
         uses: actions/upload-artifact@v4
