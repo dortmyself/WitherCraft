@@ -43,6 +43,9 @@ jobs:
 
       - name: Configure build.gradle
         run: |
+          HOST="maven.minecraftforge.net"
+          sed -i "s|http://minecraftforge.net|https://${HOST}|g" build.gradle
+          sed -i "s|https://minecraftforge.net|https://${HOST}|g" build.gradle
           sed -i 's/com.yourname.modid/com.withercraft/g' build.gradle
           sed -i 's/examplemod/withercraft/g' build.gradle
           sed -i 's/1.0/1.0.0/g' build.gradle
@@ -50,7 +53,7 @@ jobs:
       - name: Build Mod JAR
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          ./gradlew build --no-daemon --stacktrace
 
       - name: Upload Mod JAR Artifact
         uses: actions/upload-artifact@v4
