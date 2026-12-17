@@ -49,7 +49,7 @@ public class WitherCraft {L}
 
     public static final CreativeTabs TAB = new CreativeTabs("withercraft_tab") {L}
         @Override
-        public ItemStack createIcon() {L}
+        public ItemStack getTabIconItem() {L}
             return new ItemStack(Items.NETHER_STAR);
         {G}
     {G};
