@@ -26,14 +26,18 @@ def run():
     write_file(f"{BASE_JAVA}/WitherCraft.java", f"""package com.withercraft;
 
 import com.withercraft.config.WitherConfig;
+import com.withercraft.init.ModBlocks;
+import com.withercraft.init.ModItems;
+import com.withercraft.init.ModOreDict;
 import com.withercraft.proxy.CommonProxy;
+import com.withercraft.world.ModWorldGen;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.registry.GameRegistry;
 
 @Mod(modid = WitherCraft.MODID, name = WitherCraft.NAME, version = WitherCraft.VERSION)
 public class WitherCraft {L}
@@ -50,18 +54,22 @@ public class WitherCraft {L}
     public static final CreativeTabs TAB = new CreativeTabs("withercraft_tab") {L}
         @Override
         public ItemStack getTabIconItem() {L}
-            return new ItemStack(Items.NETHER_STAR);
+            return new ItemStack(ModItems.WITHER_INGOT);
         {G}
     {G};
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {L}
         WitherConfig.init(event.getSuggestedConfigurationFile());
+        ModBlocks.init();
+        ModItems.init();
         proxy.preInit(event);
     {G}
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {L}
+        ModOreDict.register();
+        GameRegistry.registerWorldGenerator(new ModWorldGen(), 0);
         proxy.init(event);
     {G}
 {G}
