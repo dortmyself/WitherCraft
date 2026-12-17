@@ -23,58 +23,6 @@ def run():
   {G}
 {B2}""")
 
-    write_file(f"{BASE_JAVA}/WitherCraft.java", f"""package com.withercraft;
-
-import com.withercraft.config.WitherConfig;
-import com.withercraft.init.ModBlocks;
-import com.withercraft.init.ModItems;
-import com.withercraft.init.ModOreDict;
-import com.withercraft.proxy.CommonProxy;
-import com.withercraft.world.ModWorldGen;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.registry.GameRegistry;
-
-@Mod(modid = WitherCraft.MODID, name = WitherCraft.NAME, version = WitherCraft.VERSION)
-public class WitherCraft {L}
-    public static final String MODID = "withercraft";
-    public static final String NAME = "Wither Craft";
-    public static final String VERSION = "1.0.0";
-
-    @Mod.Instance(MODID)
-    public static WitherCraft instance;
-
-    @SidedProxy(clientSide = "com.withercraft.proxy.ClientProxy", serverSide = "com.withercraft.proxy.CommonProxy")
-    public static CommonProxy proxy;
-
-    public static final CreativeTabs TAB = new CreativeTabs("withercraft_tab") {L}
-        @Override
-        public ItemStack getTabIconItem() {L}
-            return new ItemStack(ModItems.WITHER_INGOT);
-        {G}
-    {G};
-
-    @Mod.EventHandler
-    public void preInit(FMLPreInitializationEvent event) {L}
-        WitherConfig.init(event.getSuggestedConfigurationFile());
-        ModBlocks.init();
-        ModItems.init();
-        proxy.preInit(event);
-    {G}
-
-    @Mod.EventHandler
-    public void init(FMLInitializationEvent event) {L}
-        ModOreDict.register();
-        GameRegistry.registerWorldGenerator(new ModWorldGen(), 0);
-        proxy.init(event);
-    {G}
-{G}
-""")
-
     write_file(f"{BASE_JAVA}/proxy/CommonProxy.java", f"""package com.withercraft.proxy;
 
 import net.minecraft.item.Item;
